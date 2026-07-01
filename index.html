@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Superlative Sorting Hub - ESOL Suffix Matcher</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090d16;
+            color: #f1f5f9;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .tech-hud {
+            font-family: 'Orbitron', sans-serif;
+        }
+        /* Package slide down chute animation */
+        @keyframes package-slide {
+            0% { transform: translateY(-80px) scale(0.85); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .package-enter {
+            animation: package-slide 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+        }
+        /* Warning vibration for incorrect inputs */
+        @keyframes industrial-shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+        .shake-warning {
+            animation: industrial-shake 0.4s ease-in-out;
+        }
+        /* Sorting success lock-in flash */
+        @keyframes lock-in-glow {
+            0% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.08); filter: brightness(1.4) drop-shadow(0 0 20px #10b981); }
+            100% { transform: scale(1); filter: brightness(1); }
+        }
+        .lock-active {
+            animation: lock-in-glow 0.6s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-3 md:p-6">
+
+    <div class="w-full max-w-md md:max-w-4xl bg-slate-900 rounded-[2.5rem] shadow-2xl border-4 border-slate-800 overflow-hidden flex flex-col md:flex-row min-h-[670px]">
+        
+        <!-- LEFT HUD: FULFILLMENT SYSTEMS & GRAMMAR DATA -->
+        <div class="w-full md:w-5/12 bg-slate-950 p-6 flex flex-col justify-between border-b md:border-b-0 md:border-r-4 border-slate-800">
+            <div>
+                <!-- System ID Tag -->
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-amber-500 text-slate-950 p-2.5 rounded-2xl shadow-lg shadow-amber-500/20 flex items-center justify-center">
+                        <i class="fa-solid fa-boxes-packing text-xl animate-bounce"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xs font-black uppercase tracking-widest text-amber-500 tech-hud">FULFILLMENT HUB v7.3</h1>
+                        <p class="text-xs text-slate-400">Superlative Grammar Sorter</p>
+                    </div>
+                </div>
+
+                <!-- Live Dispatch Statistics Panel -->
+                <div class="bg-slate-900 rounded-2xl p-4 border border-slate-800/80 mb-6 relative overflow-hidden">
+                    <!-- Tech grid design lines -->
+                    <div class="absolute right-0 top-0 text-slate-800 font-bold opacity-10 text-8xl tech-hud pointer-events-none select-none">C7</div>
+                    
+                    <div class="flex justify-between items-center mb-1 relative z-10">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Packages Routed</span>
+                        <span id="package-count" class="text-xs text-amber-400 font-extrabold tech-hud">0 / 12 sorted</span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5 relative z-10">
+                        <span id="accuracy-rating" class="text-3xl font-black text-emerald-400 tracking-tight tech-hud">100%</span>
+                        <span class="text-[9px] text-slate-500 font-black uppercase tracking-wider">Accuracy Grade</span>
+                    </div>
+                    
+                    <!-- Warehouse Shift Progress Bar -->
+                    <div class="w-full bg-slate-800 h-2.5 rounded-full mt-3 overflow-hidden">
+                        <div id="hub-progress" class="bg-gradient-to-r from-amber-500 to-emerald-500 h-full w-0 transition-all duration-300 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Comparative to Superlative Rules Quick-Reference (Lesson C Focus) -->
+                <div class="space-y-3">
+                    <span class="text-[10px] uppercase font-black text-slate-500 tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-clipboard-list text-amber-400"></i> Delivery Bin Guidelines
+                    </span>
+
+                    <div id="rule-est" class="bg-slate-900/40 p-3 rounded-xl border border-slate-800 transition-all">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-slate-200">[ the ...est ]</span>
+                            <span class="text-[9px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded uppercase font-bold">Short Words</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1">Add <strong class="text-amber-400">the</strong> + <strong class="text-amber-400">est</strong> (e.g., cheap ➔ <strong class="text-amber-400">the cheapest</strong>).</p>
+                    </div>
+
+                    <div id="rule-iest" class="bg-slate-900/40 p-3 rounded-xl border border-slate-800 transition-all">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-slate-200">[ the ...iest ]</span>
+                            <span class="text-[9px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded uppercase font-bold">Ends in Y</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1">Change <strong class="text-amber-400">y</strong> to <strong class="text-amber-400">iest</strong> (e.g., heavy ➔ <strong class="text-amber-400">the heaviest</strong>).</p>
+                    </div>
+
+                    <div id="rule-most" class="bg-slate-900/40 p-3 rounded-xl border border-slate-800 transition-all">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-slate-200">[ the most ... ]</span>
+                            <span class="text-[9px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded uppercase font-bold">2+ Syllables</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1">Use <strong class="text-amber-400">the most</strong> before long words (e.g., <strong class="text-amber-400">the most expensive</strong>).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard controls & auxiliary options -->
+            <div class="mt-6 pt-4 border-t border-slate-800 flex justify-between items-center text-[11px] text-slate-400">
+                <button onclick="toggleAudioSpeed()" class="hover:text-amber-400 transition-colors flex items-center gap-1.5 font-bold">
+                    <i class="fa-solid fa-volume-high"></i> Speed: <span id="speed-label">Normal</span>
+                </button>
+                <button onclick="openTutorial()" class="hover:text-amber-400 transition-colors font-bold flex items-center gap-1">
+                    <i class="fa-solid fa-circle-info"></i> Shift Rules
+                </button>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: INTERACTIVE SORTING TERMINAL -->
+        <div class="w-full md:w-7/12 p-4 md:p-6 flex flex-col justify-between bg-slate-900 relative">
+            
+            <div class="flex-grow flex flex-col justify-between items-center relative py-4">
+                
+                <!-- System Security Timer Bar -->
+                <div class="w-full bg-slate-950 p-3 rounded-2xl border border-slate-800 flex items-center justify-between shadow-inner mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-slate-400 tech-hud">Terminal Timeout Limit</span>
+                    </div>
+                    <!-- Micro HUD Countdown Timer -->
+                    <div class="flex items-center gap-2">
+                        <span id="countdown-display" class="text-xs font-black text-amber-500 tech-hud">15s</span>
+                        <div class="w-20 bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div id="timer-bar" class="bg-amber-500 h-full w-full transition-all duration-1000"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Industrial Scanning Bay Chute -->
+                <div class="relative w-full max-w-[300px] h-[260px] bg-slate-950 rounded-2xl border-2 border-slate-800 overflow-hidden flex flex-col items-center justify-center my-2">
+                    
+                    <!-- Chute aesthetic graphics -->
+                    <div class="absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-slate-900 to-transparent"></div>
+                    <div class="absolute inset-y-0 left-0 w-1 bg-slate-900"></div>
+                    <div class="absolute inset-y-0 right-0 w-1 bg-slate-900"></div>
+                    
+                    <!-- Center Laser scanner guide overlay -->
+                    <div class="absolute inset-x-4 top-1/2 -translate-y-1/2 h-[2px] bg-cyan-500/30 shadow-[0_0_8px_#22d3ee] pointer-events-none"></div>
+
+                    <!-- ARRIVING INTERACTIVE ADJECTIVE BOX -->
+                    <div id="package-block" onclick="pronounceOriginalAdjective()" class="absolute cursor-pointer select-none active:scale-95 bg-slate-800 hover:bg-slate-700 rounded-2xl p-[3px] shadow-2xl border border-slate-700 z-10 flex items-center justify-center package-enter" style="width: 170px;">
+                        <div class="bg-slate-900 w-full h-full rounded-xl py-4 px-3 flex flex-col items-center justify-center border border-slate-800">
+                            <!-- Package Tag Visuals -->
+                            <div class="w-full flex justify-between items-center mb-2 pointer-events-none">
+                                <span class="text-[8px] tracking-wider font-extrabold text-slate-500 tech-hud">PKG-72C</span>
+                                <i class="fa-solid fa-barcode text-slate-600 text-xs"></i>
+                            </div>
+                            
+                            <span id="active-adjective-text" class="text-xl font-extrabold text-white tracking-wide">expensive</span>
+                            
+                            <!-- Tap helper audio signifier -->
+                            <span class="text-[9px] uppercase tracking-widest text-amber-500 font-extrabold mt-2 flex items-center gap-1 pointer-events-none">
+                                <i class="fa-solid fa-volume-high animate-pulse"></i> Pronounce
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Label Card context background marker -->
+                    <div class="absolute top-2 left-6 right-6 text-center pointer-events-none">
+                        <span class="text-[9px] text-slate-600 uppercase tracking-widest font-black block">Fulfillment Chute</span>
+                    </div>
+                </div>
+
+                <!-- Contextual Dialogues from Page 72/73 Exercises -->
+                <div class="w-full bg-slate-950/80 rounded-2xl p-4 border border-slate-800 text-center min-h-[85px] flex flex-col justify-center mt-3">
+                    <span class="text-[9px] uppercase tracking-wider text-amber-500 font-black block mb-1">Shopping Conversation context</span>
+                    <p id="dialogue-scenario-text" class="text-xs sm:text-sm text-slate-300 italic font-medium leading-relaxed">
+                        "Wait to scan package to unlock conversation..."
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- THREE GLOWING INTERACTIVE ROUTING BUCKETS (Thumb-Friendly Layout for Mobile) -->
+            <div class="mt-4">
+                <span class="text-[10px] uppercase font-black text-slate-500 tracking-wider text-center block mb-2">
+                    Distribute package into proper structural bucket:
+                </span>
+                
+                <div class="grid grid-cols-3 gap-3">
+                    
+                    <!-- BUCKET 1: the ...est -->
+                    <button onclick="dispatchPackage('est')" class="bg-slate-950 hover:bg-slate-800/80 border-2 border-amber-500/30 hover:border-amber-500 rounded-2xl p-3 flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 text-center group">
+                        <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xs font-black group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
+                            -est
+                        </div>
+                        <span class="text-[10px] font-black uppercase text-amber-400 tracking-wider">the ...est</span>
+                        <span class="text-[8px] text-slate-500 font-bold">Short words</span>
+                    </button>
+
+                    <!-- BUCKET 2: the ...iest -->
+                    <button onclick="dispatchPackage('iest')" class="bg-slate-950 hover:bg-slate-800/80 border-2 border-teal-500/30 hover:border-teal-500 rounded-2xl p-3 flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 text-center group">
+                        <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center text-xs font-black group-hover:bg-teal-500 group-hover:text-slate-950 transition-colors">
+                            -iest
+                        </div>
+                        <span class="text-[10px] font-black uppercase text-teal-400 tracking-wider">the ...iest</span>
+                        <span class="text-[8px] text-slate-500 font-bold">Ends in Y</span>
+                    </button>
+
+                    <!-- BUCKET 3: the most ... -->
+                    <button onclick="dispatchPackage('most')" class="bg-slate-950 hover:bg-slate-800/80 border-2 border-indigo-500/30 hover:border-indigo-500 rounded-2xl p-3 flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 text-center group">
+                        <div class="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-[10px] font-black group-hover:bg-indigo-500 group-hover:text-slate-950 transition-colors">
+                            MOST
+                        </div>
+                        <span class="text-[10px] font-black uppercase text-indigo-400 tracking-wider">the most</span>
+                        <span class="text-[8px] text-slate-500 font-bold">2+ Syllables</span>
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ONBOARDING SYSTEM RULES TUTORIAL -->
+    <div id="tutorial-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 rounded-[2.5rem] max-w-sm w-full p-6 shadow-2xl border-4 border-slate-800 text-center">
+            <div class="w-16 h-16 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl border border-amber-500/20">
+                <i class="fa-solid fa-boxes-packing animate-bounce"></i>
+            </div>
+            <h3 class="font-black text-2xl text-white tracking-wide tech-hud">DELIVERY DISPATCH</h3>
+            <p class="text-sm text-slate-400 mt-1 mb-6">
+                Sort root adjective boxes into their correct superlative form bins before the countdown timer runs out!
+            </p>
+            <div class="space-y-3 text-left text-xs text-slate-300 mb-6 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+                <div class="flex gap-3">
+                    <span class="font-extrabold text-amber-400 tech-hud">1.</span>
+                    <span>An adjective like <strong class="text-white">"expensive"</strong> appears on the active conveyor chute.</span>
+                </div>
+                <div class="flex gap-3">
+                    <span class="font-extrabold text-amber-400 tech-hud">2.</span>
+                    <span>Identify the comparative spelling category & tap its matching bin below.</span>
+                </div>
+                <div class="flex gap-3">
+                    <span class="font-extrabold text-amber-400 tech-hud">3.</span>
+                    <span>Correctly sorted adjectives morph automatically to build correct shopping statements!</span>
+                </div>
+            </div>
+            <button onclick="closeTutorial()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black py-4 px-6 rounded-2xl transition-all shadow-lg shadow-amber-500/20 tech-hud tracking-wider uppercase">
+                START ROUTING SHIFT
+            </button>
+        </div>
+    </div>
+
+    <!-- REPORT CARD & EVALUATION CARD -->
+    <div id="evaluation-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 rounded-[2.5rem] max-w-md w-full p-6 md:p-8 shadow-2xl border-4 border-slate-800 text-center">
+            <div class="w-20 h-20 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl border border-emerald-500/20 animate-pulse">
+                <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <h3 class="font-black text-3xl text-white tracking-tight tech-hud">SHIFT COMPLETED!</h3>
+            <span class="text-xs uppercase tracking-widest font-extrabold text-amber-500">Certified Logistics Agent</span>
+
+            <p class="text-sm text-slate-400 mt-2 mb-6">
+                You successfully completed the Superlative Spelling and sorting constraints assessment!
+            </p>
+
+            <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex justify-around mb-6 text-center">
+                <div>
+                    <span class="block text-xs font-semibold text-slate-500">Completed Orders</span>
+                    <span class="text-2xl font-black text-amber-500 tech-hud" id="final-completed-val">0 / 0</span>
+                </div>
+                <div class="border-l border-slate-800"></div>
+                <div>
+                    <span class="block text-xs font-semibold text-slate-500 font-medium">Fulfillment Accuracy</span>
+                    <span class="text-2xl font-black text-emerald-400 tech-hud" id="final-accuracy-grade">100%</span>
+                </div>
+            </div>
+
+            <button onclick="restartWarehouseShift()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-extrabold py-4 px-6 rounded-2xl transition-all shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 tech-hud tracking-widest uppercase">
+                <i class="fa-solid fa-rotate-left"></i> Run Another Shift
+            </button>
+        </div>
+    </div>
+
+    <!-- Alert / System notification status header -->
+    <div id="system-hud-toast" class="fixed top-4 left-1/2 -translate-x-1/2 bg-slate-950 text-white text-xs font-bold px-4 py-3.5 rounded-2xl shadow-2xl border-2 border-slate-800 flex items-center gap-2.5 transform translate-y-[-100px] opacity-0 transition-all duration-300 z-50">
+        <i id="toast-icon" class="fa-solid fa-circle-exclamation text-amber-400"></i>
+        <span id="toast-message">Checking terminal connections...</span>
+    </div>
+
+    <script>
+        // --- GRAMMAR & SPELLING CONSTRAINTS DATABASE (Workbook Page 72/73 Match) ---
+        const SUPERLATIVES = [
+            { word: "expensive", category: "most", superlative: "the most expensive", sentence: "The evening skirt is the most expensive clothing item on the rack." },
+            { word: "cheap", category: "est", superlative: "the cheapest", sentence: "The yellow folding chair is the cheapest of all the items here." },
+            { word: "friendly", category: "iest", superlative: "the friendliest", sentence: "Robinson's Furniture store has the friendliest salespeople." },
+            { word: "good", category: "est", superlative: "the best", sentence: "Where is the best place in town to buy used computer desks?" },
+            { word: "new", category: "est", superlative: "the newest", sentence: "This is the newest shopping mall in our metropolitan city." },
+            { word: "heavy", category: "iest", superlative: "the heaviest", sentence: "The grey refrigerator is heavy, but the steel double-door fridge is the heaviest." },
+            { word: "low", category: "est", superlative: "the lowest", sentence: "Furniture First has the lowest prices out of all the local outlets." },
+            { word: "beautiful", category: "most", superlative: "the most beautiful", sentence: "Cleo's Boutique is easily the most beautiful store in the mall." },
+            { word: "pretty", category: "iest", superlative: "the prettiest", sentence: "Bella's Clothes are the prettiest designs in the shopping center." },
+            { word: "crowded", category: "most", superlative: "the most crowded", sentence: "During seasonal sales, the Mega Store becomes the most crowded." },
+            { word: "comfortable", category: "most", superlative: "the most comfortable", sentence: "This velvet living room sofa is the most comfortable one we've tested." },
+            { word: "nice", category: "est", superlative: "the nicest", sentence: "That shop has the nicest layout, and its prices are very affordable." }
+        ];
+
+        // --- STATE VARIABLE MANAGERS ---
+        let adjectivePool = [...SUPERLATIVES];
+        let currentIndex = 0;
+        let successfulDispatches = 0;
+        let routingMistakes = 0;
+        let pronunciationSpeed = 0.95; // Supportive ESOL tempo
+        let terminalCountdownVal = 15; // Starting countdown time (seconds)
+        let timerCountdownInstance = null;
+        let isSystemInterrupted = false;
+
+        // --- CORE SYNTHESIZER NODES (For local mechanical sound feedback) ---
+        const TerminalAudio = {
+            playBeep: function() {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.05, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.1);
+                } catch(e){}
+            },
+            playLock: function() {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    
+                    osc1.type = 'triangle';
+                    osc1.frequency.setValueAtTime(400, ctx.currentTime);
+                    osc1.frequency.setValueAtTime(600, ctx.currentTime + 0.1);
+
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(450, ctx.currentTime);
+                    osc2.frequency.setValueAtTime(900, ctx.currentTime + 0.1);
+
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+
+                    osc1.connect(gain);
+                    osc2.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    osc1.start();
+                    osc2.start();
+                    osc1.stop(ctx.currentTime + 0.3);
+                    osc2.stop(ctx.currentTime + 0.3);
+                } catch(e){}
+            },
+            playBuzzer: function() {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(120, ctx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(80, ctx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.4);
+                } catch(e){}
+            }
+        };
+
+        // --- LIFECYCLE MANAGEMENT ---
+        window.addEventListener('load', () => {
+            shufflePackages(adjectivePool);
+
+            // Trigger onboarding instructions check
+            if (!localStorage.getItem('esol_superlative_onboarding')) {
+                openTutorial();
+            } else {
+                closeTutorial();
+            }
+        });
+
+        // --- TIMER & SYSTEMS FLOW ---
+        function resetTerminalTimer() {
+            clearInterval(timerCountdownInstance);
+            terminalCountdownVal = 15;
+            updateTimerUI();
+
+            timerCountdownInstance = setInterval(() => {
+                if (isSystemInterrupted) return;
+
+                terminalCountdownVal--;
+                updateTimerUI();
+
+                if (terminalCountdownVal <= 0) {
+                    clearInterval(timerCountdownInstance);
+                    handleTerminalTimeout();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const display = document.getElementById('countdown-display');
+            const bar = document.getElementById('timer-bar');
+
+            display.innerText = `${terminalCountdownVal}s`;
+            const percent = (terminalCountdownVal / 15) * 100;
+            bar.style.width = `${percent}%`;
+
+            if (terminalCountdownVal <= 4) {
+                display.className = "text-xs font-black text-rose-500 tech-hud animate-pulse";
+                bar.className = "bg-rose-500 h-full transition-all duration-1000";
+            } else {
+                display.className = "text-xs font-black text-amber-500 tech-hud";
+                bar.className = "bg-amber-500 h-full transition-all duration-1000";
+            }
+        }
+
+        function handleTerminalTimeout() {
+            isSystemInterrupted = true;
+            routingMistakes++;
+            TerminalAudio.playBuzzer();
+
+            const currentData = adjectivePool[currentIndex];
+            showRuleHighlightIndicator(currentData.category);
+
+            showToast("Chute Jam! Timeout reached.", "fa-hourglass-end");
+
+            const block = document.getElementById('package-block');
+            block.classList.add('shake-warning');
+            setTimeout(() => {
+                block.classList.remove('shake-warning');
+                // Allow restart of countdown and re-attempt
+                isSystemInterrupted = false;
+                resetTerminalTimer();
+            }, 1200);
+        }
+
+        function loadPackageInstance() {
+            if (currentIndex >= adjectivePool.length) {
+                concludeShiftLogistics();
+                return;
+            }
+
+            const data = adjectivePool[currentIndex];
+            document.getElementById('active-adjective-text').innerText = data.word;
+
+            // Display loading guidelines inside conversation context block
+            document.getElementById('dialogue-scenario-text').innerHTML = `
+                <span class="text-slate-500 italic">Processing PKG-${data.word.toUpperCase()} barcodes...</span>
+            `;
+
+            // Reset highlighted rules
+            resetRuleHighlights();
+
+            // Trigger scanner entrance sound effects
+            TerminalAudio.playBeep();
+
+            // Reset block visual position
+            const block = document.getElementById('package-block');
+            block.className = "absolute cursor-pointer select-none bg-slate-800 hover:bg-slate-700 rounded-2xl p-[3px] shadow-2xl border border-slate-700 z-10 flex items-center justify-center package-enter";
+            block.style.transform = "scale(1)";
+            block.style.opacity = "1";
+
+            // Restart timer
+            isSystemInterrupted = false;
+            resetTerminalTimer();
+        }
+
+        // --- DISPATCH ROUTING CONTROLLERS ---
+        function dispatchPackage(selectedCategory) {
+            if (isSystemInterrupted) return;
+
+            const currentData = adjectivePool[currentIndex];
+            const block = document.getElementById('package-block');
+
+            if (selectedCategory === currentData.category) {
+                // Correct! Lock target
+                isSystemInterrupted = true;
+                clearInterval(timerCountdownInstance);
+
+                // Morph text structure representation instantly
+                document.getElementById('active-adjective-text').innerText = currentData.superlative.toUpperCase();
+                block.className = "absolute cursor-pointer select-none transition-all bg-emerald-500 rounded-2xl p-[3px] shadow-xl z-20 flex items-center justify-center lock-active";
+
+                // Audio cue match triggers
+                TerminalAudio.playLock();
+                pronounceSuperlativeForm(currentData.superlative);
+
+                // Insert visual sentence context for high beginner visual reinforcement
+                const boldStatement = currentData.sentence.replace(currentData.superlative, `<strong class="text-amber-400 font-extrabold underline">${currentData.superlative}</strong>`);
+                document.getElementById('dialogue-scenario-text').innerHTML = `
+                    <span class="text-emerald-400 font-bold uppercase block text-[10px] tracking-wider mb-0.5">Order Resolved:</span>
+                    "${boldStatement}"
+                `;
+
+                // Slide down visual scoring transition
+                setTimeout(() => {
+                    block.style.transform = "scale(0.3) translateY(120px)";
+                    block.style.opacity = "0";
+
+                    setTimeout(() => {
+                        successfulDispatches++;
+                        currentIndex++;
+
+                        updateVisualLogs();
+                        loadPackageInstance();
+                    }, 400);
+
+                }, 2200);
+
+            } else {
+                // Incorrect
+                isSystemInterrupted = true;
+                routingMistakes++;
+                TerminalAudio.playBuzzer();
+
+                // Highlight correct guidelines card to scaffold learning
+                showRuleHighlightIndicator(currentData.category);
+                showToast("Incorrect category! Read the delivery guidelines.", "fa-circle-xmark");
+
+                block.classList.add('shake-warning');
+                setTimeout(() => {
+                    block.classList.remove('shake-warning');
+                    isSystemInterrupted = false;
+                }, 1000);
+            }
+        }
+
+        // --- RULES VISUAL CUES ---
+        function showRuleHighlightIndicator(category) {
+            resetRuleHighlights();
+            let element = null;
+
+            if (category === 'est') {
+                element = document.getElementById('rule-est');
+            } else if (category === 'iest') {
+                element = document.getElementById('rule-iest');
+            } else if (category === 'most') {
+                element = document.getElementById('rule-most');
+            }
+
+            if (element) {
+                element.className = "bg-amber-950 p-3 rounded-xl border-2 border-amber-500 shadow-lg shadow-amber-500/20 transition-all scale-[1.03]";
+            }
+        }
+
+        function resetRuleHighlights() {
+            document.getElementById('rule-est').className = "bg-slate-900/40 p-3 rounded-xl border border-slate-800 transition-all";
+            document.getElementById('rule-iest').className = "bg-slate-900/40 p-3 rounded-xl border border-slate-800 transition-all";
+            document.getElementById('rule-most').className = "bg-slate-900/40 p-3 rounded-xl border border-slate-800 transition-all";
+        }
+
+        // --- PROGRESS SYSTEM AND SCORE SUMMARY ---
+        function updateVisualLogs() {
+            document.getElementById('package-count').innerText = `${successfulDispatches} / ${adjectivePool.length} sorted`;
+            const percentage = (successfulDispatches / adjectivePool.length) * 100;
+            document.getElementById('hub-progress').style.width = `${percentage}%`;
+
+            // Accuracy tracking metrics
+            const totalAssigned = successfulDispatches + routingMistakes;
+            const accuracyVal = totalAssigned === 0 ? 100 : Math.round((successfulDispatches / totalAssigned) * 100);
+            document.getElementById('accuracy-rating').innerText = `${accuracyVal}%`;
+
+            // Color code dynamic scoring meter
+            const node = document.getElementById('accuracy-rating');
+            if (accuracyVal >= 85) {
+                node.className = "text-3xl font-black text-emerald-400 tracking-tight tech-hud";
+            } else if (accuracyVal >= 65) {
+                node.className = "text-3xl font-black text-amber-400 tracking-tight tech-hud";
+            } else {
+                node.className = "text-3xl font-black text-rose-500 tracking-tight tech-hud";
+            }
+        }
+
+        function concludeShiftLogistics() {
+            clearInterval(timerCountdownInstance);
+            isSystemInterrupted = true;
+
+            const totalAssigned = successfulDispatches + routingMistakes;
+            const finalRating = totalAssigned === 0 ? 100 : Math.round((successfulDispatches / totalAssigned) * 100);
+
+            document.getElementById('final-completed-val').innerText = `${successfulDispatches} / ${adjectivePool.length}`;
+            document.getElementById('final-accuracy-grade').innerText = `${finalRating}%`;
+
+            document.getElementById('evaluation-modal').classList.remove('hidden');
+        }
+
+        // --- TTS SPEECH AUDIO API ---
+        function pronounceOriginalAdjective() {
+            if (!('speechSynthesis' in window) || isSystemInterrupted) return;
+            const data = adjectivePool[currentIndex];
+
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(data.word);
+            utterance.lang = 'en-US';
+            utterance.rate = pronunciationSpeed;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function pronounceSuperlativeForm(superlativeWord) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(superlativeWord);
+            utterance.lang = 'en-US';
+            utterance.rate = pronunciationSpeed;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleAudioSpeed() {
+            const speedTag = document.getElementById('speed-label');
+            if (pronunciationSpeed === 0.95) {
+                pronunciationSpeed = 0.7;
+                speedTag.innerText = "Slow 🐢";
+                showToast("Speaker speed adjusted to Slow", "fa-sliders");
+            } else {
+                pronunciationSpeed = 0.95;
+                speedTag.innerText = "Normal";
+                showToast("Speaker speed adjusted to Normal", "fa-sliders");
+            }
+        }
+
+        // --- CUSTOM TOAST SYSTEM (Avoiding iframe blocking alerts) ---
+        function showToast(message, icon) {
+            const toast = document.getElementById('system-hud-toast');
+            const msgNode = document.getElementById('toast-message');
+            const iconNode = document.getElementById('toast-icon');
+
+            msgNode.innerText = message;
+            iconNode.className = `fa-solid ${icon} text-amber-400 text-sm`;
+
+            toast.style.transform = "translateY(0px)";
+            toast.style.opacity = "1";
+
+            setTimeout(() => {
+                toast.style.transform = "translateY(-100px)";
+                toast.style.opacity = "0";
+            }, 2500);
+        }
+
+        function restartWarehouseShift() {
+            document.getElementById('evaluation-modal').classList.add('hidden');
+            currentIndex = 0;
+            successfulDispatches = 0;
+            routingMistakes = 0;
+
+            shufflePackages(adjectivePool);
+            updateVisualLogs();
+            loadPackageInstance();
+        }
+
+        function shufflePackages(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function openTutorial() {
+            document.getElementById('tutorial-modal').classList.remove('hidden');
+        }
+
+        function closeTutorial() {
+            localStorage.setItem('esol_superlative_onboarding', 'completed');
+            document.getElementById('tutorial-modal').classList.add('hidden');
+            restartWarehouseShift();
+        }
+    </script>
+</body>
+</html>
